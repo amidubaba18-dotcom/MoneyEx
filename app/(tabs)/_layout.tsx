@@ -5,7 +5,7 @@ import { Wallet, TrendingUp, Receipt, Settings2 } from 'lucide-react-native';
 import { View, StyleSheet, Pressable, Text, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const TAB_HEIGHT = 56;
+const TAB_HEIGHT = 64; // increased from 56
 const TAB_MARGIN_BOTTOM = 8;
 
 const TAB_LABELS: Record<string, string> = {
@@ -33,7 +33,7 @@ function TabBarIcon({ focused, Icon }: { focused: boolean; Icon: any }) {
         <Icon
             size={24}
             color={focused ? COLORS.tabActiveIcon : COLORS.tabInactiveIcon}
-            strokeWidth={focused ? 2.5 : 1.8}
+            strokeWidth={focused ? 2.6 : 2.0} // increased stroke weight
         />
     );
 }
@@ -80,7 +80,7 @@ function TabBar({ state, descriptors, navigation }: any) {
                                 hitSlop={8}
                                 android_ripple={{ color: 'rgba(255,255,255,0.04)', borderless: true, radius: 28 }}
                             >
-                                {focused && <View style={styles.activeDot} />}
+                                {/* active dot removed */}
                                 <TabBarIcon focused={focused} Icon={Icon} />
                                 <Text
                                     style={[
@@ -120,13 +120,13 @@ const styles = StyleSheet.create({
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: 0,
+        bottom: -6,
         alignItems: 'center',
     },
     barContainer: {
         width: '100%',
         overflow: 'hidden',
-        backgroundColor: 'rgba(0,0,0,0.85)',
+        backgroundColor: 'rgba(0,0,0,0.6)',
     },
     barInner: {
         flexDirection: 'row',
@@ -141,14 +141,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         paddingVertical: 4,
         gap: 2,
-    },
-    activeDot: {
-        position: 'absolute',
-        top: 2,
-        width: 4,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: '#FFFFFF',
     },
     tabLabel: {
         fontSize: 10,

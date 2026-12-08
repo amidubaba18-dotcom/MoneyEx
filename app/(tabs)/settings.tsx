@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { View, ScrollView, Text, StyleSheet, TouchableOpacity, Switch } from 'react-native';
+import { View, ScrollView, Text, StyleSheet, TouchableOpacity, Switch, Alert, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import {
@@ -73,7 +73,10 @@ export default function SettingsScreen() {
             title: 'Recurring expenses',
             subtitle: 'Rent, subscriptions and other repeats',
             icon: RotateCcw,
-            onPress: () => router.push('/recurring'),
+            onPress: () => {
+                console.log('🔁 Tapped recurring');
+                router.push('/recurring');
+            },
             chevron: true,
         },
         {
@@ -160,7 +163,10 @@ export default function SettingsScreen() {
                     {generalRows.map(renderRow)}
                 </View>
 
-
+                <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>Automation</Text>
+                    {automationRows.map(renderRow)}
+                </View>
 
                 <Text style={styles.versionText}>MoneyEx v3.17.3</Text>
             </ScrollView>

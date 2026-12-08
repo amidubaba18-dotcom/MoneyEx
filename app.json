@@ -1,5 +1,6 @@
 {
   "expo": {
+    "version": "1.0.0", 
     "icon": "./assets/images/icon.png",
     "android": {
       "adaptiveIcon": {
@@ -23,11 +24,19 @@
       "policy": "appVersion"
     },
     "updates": {
+      "enabled": true,
+      "fallbackToCacheTimeout": 0,
       "url": "https://u.expo.dev/d33c9f47-b6b2-46b5-bfb1-1bfeba8742da"
     },
-    "ios": {},
+    "ios": {
+      "bundleIdentifier": "com.amidu.moneyex"
+    },
     "plugins": [
-      "expo-mail-composer"
+      "expo-mail-composer",
+      "@react-native-community/datetimepicker"
+    ],
+    "assetBundlePatterns": [
+      "**/*"
     ]
   }
 }

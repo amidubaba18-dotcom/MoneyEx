@@ -12,11 +12,18 @@ function AppContent() {
 
     return (
         <PaperProvider theme={theme}>
-            <StatusBar style={isDark ? 'light' : 'dark'} />
+            {/* App is intentionally always-dark right now — every screen hardcodes
+                its own dark palette rather than reading useAppColors(). Tying the
+                status bar to system theme caused black icons on a black bar the
+                moment the phone switched to light mode. Hardcode 'light' (white
+                icons) until the screens actually support light mode end to end. */}
+            <StatusBar style="light" />
             <Stack screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="(modals)" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="+not-found" />
+                <Stack.Screen name="recurring" options={{ presentation: 'modal', headerShown: false }} />
+                <Stack.Screen name="add-expense" options={{ presentation: 'modal', headerShown: false, animation: 'slide_from_bottom' }} />
             </Stack>
         </PaperProvider>
     );
